@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Deux Voix rencontres</title>
+<meta name="claude:search" content="Application de rencontre en vue du mariage entre personnes non-voyantes, malvoyantes et voyantes. On y crée son profil, on parcourt des profils d'exemple, on exprime son intérêt et on échange des messages. Grands caractères, fond framboise, mot « oui » en braille, utilisable au clavier et au lecteur d'écran. Prototype de site matrimonial accessible.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17080e);--ink:light-dark(#24060f,#fff);--soft:light-dark(#fbe9ee,#331320);--line:light-dark(#8a5a69,#b98a99);--act:light-dark(#7a0f35,#ffd23f);--on:light-dark(#fff,#24060f);--deep:#7a0f35;--sun:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-c="1"]{color-scheme:dark;--bg:#000;--ink:#fff;--soft:#000;--line:#fff;--act:#ffff00;--on:#000;--deep:#000;--sun:#ffff00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.55 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0 0 .5em;text-wrap:balance}h1{font-size:clamp(2rem,5vw,3.1rem)}h2{font-size:1.6rem}h3{font-size:1.35rem}p{margin:0 0 1em;max-width:66ch}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+button,.b,input,select,textarea{font:inherit;min-height:48px;border-radius:10px}
+button,.b{display:inline-flex;align-items:center;justify-content:center;padding:.5em 1.1em;border:2px solid var(--act);background:var(--act);color:var(--on);font-weight:700;cursor:pointer;text-decoration:none}
+.g{background:transparent;color:var(--act)}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}[tabindex="-1"]:focus{outline:none}
+.row{display:flex;flex-wrap:wrap;gap:10px}[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;z-index:9}
+header{background:var(--deep);color:#fff}header .w{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding-block:12px}
+header strong{font-size:1.35rem;margin-right:auto}header button{background:transparent;color:#fff;border-color:#fff;padding:.3em .8em}header button[aria-pressed=true]{background:var(--sun);color:#24060f;border-color:var(--sun)}
+header :focus-visible,.hero :focus-visible{outline-color:var(--sun)}
+nav{border-bottom:2px solid var(--line)}nav .w{display:flex;flex-wrap:wrap;gap:0 6px}
+nav a{color:var(--ink);padding:12px 12px;min-height:48px;text-decoration:none;font-weight:700;border-bottom:5px solid transparent}nav a[aria-current]{border-color:var(--act);color:var(--act)}
+</style>
+<a class="skip b" href="#contenu" id="skip">Aller au contenu</a>
+<header><div class="w"><strong>Deux Voix</strong><div class="row" role="group" aria-label="Affichage"><button id="big" aria-pressed="false">Texte agrandi</button><button id="con" aria-pressed="false">Contraste maximal</button></div></div></header>
+<nav aria-label="Menu principal"><div class="w"><a href="#accueil">Accueil</a><a href="#decouvrir">Découvrir</a><a href="#messages">Messages</a><a href="#profil">Mon profil</a><a href="#securite">Sécurité</a></div></nav>
+<div id="live" role="status" class="sr"></div>
+<main id="contenu" tabindex="-1">
+<style>
+.hero{background:var(--deep);color:#fff}.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px 48px;align-items:center;padding-block:clamp(28px,5vw,72px)}
+.hero .b{background:var(--sun);color:#24060f;border-color:var(--sun)}.hero .b.g{background:transparent;color:#fff;border-color:#fff}
+.hero svg{width:100%;height:auto;display:block}figure{margin:0}figcaption{margin-top:12px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px;padding:0;margin:0;list-style:none}
+.sec{padding-block:clamp(28px,4vw,56px)}
+@media(max-width:640px){.hero .w{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:340px}}
+</style>
+<section data-v="accueil" aria-labelledby="t-accueil">
+<div class="hero"><div class="w"><div><h1 id="t-accueil" tabindex="-1">Se rencontrer pour se marier, avec ou sans la vue</h1><p>Personnes non-voyantes, malvoyantes et voyantes font connaissance par les mots, et par ce qu'elles veulent construire. Les profils se lisent sans aucune photo.</p><div class="row"><a class="b" href="#profil">Créer mon profil</a><a class="b g" href="#decouvrir">Voir les profils</a></div></div>
+<figure><svg viewBox="0 0 520 250" role="img" aria-label="Le mot oui écrit en braille, en grands points jaunes" id="br"></svg><figcaption>« oui », en braille</figcaption></figure></div></div>
+<div class="w sec"><h2>Comment ça se passe</h2><ol class="steps"><li><h3>Vous vous présentez</h3><p>Votre situation visuelle, vos valeurs, votre projet de mariage et la place de votre famille.</p></li><li><h3>L'intérêt est réciproque</h3><p>Personne ne peut vous écrire tant que vous n'avez pas tous les deux dit oui.</p></li><li><h3>Vous faites connaissance</h3><p>Des questions sur la vie à deux vous aident à parler tôt des sujets importants.</p></li></ol></div>
+</section>
+<style>
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin:0 0 24px}
+label,legend{font-weight:700}input,select,textarea{width:100%;background:var(--bg);color:var(--ink);border:2px solid var(--line);padding:.5em .7em;margin-top:4px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+article{background:var(--soft);border:2px solid transparent;border-radius:16px;padding:22px;display:flex;flex-direction:column}:root[data-c="1"] article{border-color:#fff}
+article h3{font-size:1.6rem;margin-bottom:.2em}article p{margin-bottom:.8em}article .row{margin-top:auto}.tag{font-weight:700;color:var(--act)}
+details{margin-top:12px}summary{cursor:pointer;min-height:44px;padding-block:8px;font-weight:700}.note{border-top:2px solid var(--line);padding-top:12px}
+</style>
+<section data-v="decouvrir" class="w sec" aria-labelledby="t-decouvrir" hidden>
+<h1 id="t-decouvrir" tabindex="-1">Découvrir des profils</h1><p>Profils d'exemple, inventés pour essayer l'application.</p>
+<div class="f" role="group" aria-label="Filtres"><label>Je cherche<select id="f-g"><option value="">Femmes et hommes</option><option value="F">Une femme</option><option value="M">Un homme</option></select></label><label>Situation visuelle<select id="f-v"><option value="">Toutes</option><option>Non-voyant</option><option>Malvoyant</option><option>Voyant</option></select></label><label>Âge maximum<input id="f-a" type="number" min="18" max="99" inputmode="numeric"></label><label>Ville<input id="f-c" autocomplete="off"></label></div>
+<h2 id="count" tabindex="-1"></h2><div id="list"></div><p style="margin-top:20px"><button class="g" id="again" hidden>Revoir les profils passés</button></p>
+</section>
+<style>
+.chat{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:28px}.who{list-style:none;padding:0;margin:0}.who button{width:100%;justify-content:flex-start;margin-bottom:8px}
+#log{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-direction:column;gap:10px}#log li{max-width:85%;padding:12px 16px;border-radius:16px;background:var(--soft);align-self:flex-start;overflow-wrap:anywhere}#log li.me{align-self:flex-end;background:var(--act);color:var(--on)}#log small{display:block;font-size:.9rem}:root[data-c="1"] #log li{border:2px solid #fff}
+#qs{margin-bottom:18px}#qs button{font-weight:400;text-align:left;justify-content:flex-start}
+@media(max-width:700px){.chat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section data-v="messages" class="w sec" aria-labelledby="t-messages" hidden>
+<h1 id="t-messages" tabindex="-1">Messages</h1>
+<div id="empty"><p>Aucune conversation pour l'instant. Exprimez votre intérêt pour un profil : la conversation s'ouvre ici quand l'autre personne accepte.</p><a class="b" href="#decouvrir">Découvrir des profils</a></div>
+<div class="chat" id="chat"><div><h2>Conversations</h2><ul class="who" id="who"></ul></div><div><h2 id="with" tabindex="-1"></h2><p>Les réponses sont automatiques dans cette démonstration.</p><ul id="log" role="log" aria-labelledby="with"></ul><form id="send"><label for="msg">Votre message</label><textarea id="msg" rows="3" maxlength="1000"></textarea><p style="margin-top:10px"><button>Envoyer</button></p></form><h3>Questions pour mieux se connaître</h3><div id="qs" class="row"></div></div></div>
+</section>
+<style>
+#pf{max-width:860px}fieldset{border:0;padding:0;margin:0 0 26px}legend{font-size:1.35rem;margin-bottom:10px;padding:0}.ck{display:flex;flex-wrap:wrap;gap:4px 22px}.ck label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400}.ck input{width:24px;height:24px;min-height:0;margin:0;accent-color:var(--act)}
+.err{display:block;font-weight:700;color:var(--act)}[aria-invalid=true]{border-width:4px;border-color:var(--act)}
+</style>
+<section data-v="profil" class="w sec" aria-labelledby="t-profil" hidden>
+<h1 id="t-profil" tabindex="-1">Mon profil</h1><p>Seuls le prénom, l'âge et la ville sont obligatoires. Dans cette version d'essai, tout reste dans votre navigateur.</p>
+<form id="pf" novalidate>
+<fieldset><legend>Vous</legend><div class="f"><label>Prénom (obligatoire)<input id="p-n" autocomplete="given-name" aria-describedby="e-n" maxlength="40"><span class="err" id="e-n"></span></label><label>Âge (obligatoire, 18 ans minimum)<input id="p-a" type="number" min="18" max="99" inputmode="numeric" aria-describedby="e-a"><span class="err" id="e-a"></span></label><label>Ville (obligatoire)<input id="p-c" autocomplete="address-level2" aria-describedby="e-c" maxlength="60"><span class="err" id="e-c"></span></label><label>Je suis<select id="p-g"><option value="F">Une femme</option><option value="M">Un homme</option></select></label><label>Je cherche<select id="p-s"><option value="M">Un homme</option><option value="F">Une femme</option></select></label><label>Ma situation visuelle<select id="p-v"><option value="">Je préfère en parler plus tard</option><option>Non-voyant</option><option>Malvoyant</option><option>Voyant</option></select></label></div></fieldset>
+<fieldset><legend>Votre projet</legend><div class="f"><label>Situation familiale<select id="p-m"><option value="">Non précisé</option><option>Jamais marié(e)</option><option>Divorcé(e)</option><option>Veuf ou veuve</option></select></label><label>Mariage envisagé<select id="p-w"><option value="">Quand ce sera la bonne personne</option><option>Dans l'année</option><option>D'ici deux ans</option></select></label><label>Enfants<select id="p-k"><option value="">À discuter ensemble</option><option>J'en souhaite</option><option>J'en ai déjà</option><option>Je n'en souhaite pas</option></select></label><label>Place de ma famille<select id="p-f"><option value="">À discuter ensemble</option><option>Associée dès le début</option><option>Présentée plus tard</option></select></label></div></fieldset>
+<fieldset><legend>Ce qui compte pour vous</legend><div class="ck" id="vals"></div></fieldset>
+<p><label>Présentez-vous<textarea id="p-b" rows="5" maxlength="800" aria-describedby="h-b"></textarea></label><span id="h-b">Votre caractère, votre quotidien, le foyer que vous imaginez. N'indiquez ni adresse ni téléphone.</span></p>
+<div class="row"><button>Enregistrer mon profil</button><button type="button" class="g" id="del">Tout effacer</button></div></form>
+</section>
+<section data-v="securite" class="w sec" aria-labelledby="t-securite" hidden>
+<h1 id="t-securite" tabindex="-1">Rester en sécurité</h1>
+<ul class="steps"><li><h2>N'envoyez jamais d'argent</h2><p>Une urgence, un visa, un billet à payer : arrêtez l'échange et signalez la personne, même si elle parle déjà de mariage.</p></li><li><h2>Parlez-vous avant de vous voir</h2><p>Faites un appel. Si vous ne voyez pas, demandez à un proche d'assister à un appel vidéo pour confirmer qui est là.</p></li><li><h2>Choisissez un lieu public</h2><p>Venez avec vos propres moyens. Dites à un proche où vous êtes, avec qui, et à quelle heure vous rentrez.</p></li><li><h2>Gardez vos codes pour vous</h2><p>Personne ici n'a besoin de vos papiers, de votre carte bancaire ou d'un code reçu par SMS.</p></li></ul>
+<h2 style="margin-top:36px" id="bh" tabindex="-1">Personnes bloquées</h2><div id="blocked"></div>
+</section>
+</main>
+<footer class="w sec"><p class="note">Prototype : les profils sont fictifs et aucun message n'est transmis à une vraie personne.</p></footer>
+<script>{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),K='deuxvoix1';
+const V=['Famille','Foi','Humour','Cuisine','Musique','Voyages','Études','Nature','Engagement'];
+// Profils d'exemple. ok : accepte l'intérêt ; q : réponses automatiques
+const P=[
+{id:'amina',n:'Amina',a:29,g:'F',v:'Non-voyant',c:'Tunis',m:'Jamais mariée',k:"Souhaite des enfants",f:'Famille associée dès le début',t:['Famille','Musique','Humour'],b:"Professeure de musique, je joue du oud. Je vis seule et je cuisine beaucoup. Je cherche un homme calme, qui rit facilement et qui ne décide pas à ma place.",ok:1,q:["Bonjour ! Merci pour votre message. Qu'est-ce qui vous a donné envie de m'écrire ?","J'aime votre franchise. Pour moi, un foyer, c'est d'abord une table où l'on se parle. Et pour vous ?"]},
+{id:'karim',n:'Karim',a:34,g:'M',v:'Voyant',c:'Sousse',m:'Divorcé',k:'A une fille de 6 ans',f:'Famille présentée plus tard',t:['Famille','Cuisine','Nature'],b:"Menuisier, papa une semaine sur deux. Ma sœur est malvoyante, la canne et le lecteur d'écran font partie de ma vie depuis l'enfance. Je veux une relation honnête.",ok:1,q:["Bonjour, content de vous lire. Vous préférez écrire ou vous appeler ?","Ma fille compte beaucoup pour moi. Vous vous imaginez dans une famille recomposée ?"]},
+{id:'yasmine',n:'Yasmine',a:32,g:'F',v:'Voyant',c:'Sfax',m:'Jamais mariée',k:'Souhaite des enfants',f:'Famille associée dès le début',t:['Foi','Études','Voyages'],b:"Pharmacienne, curieuse et organisée. La vue de l'autre n'est pas un critère pour moi, sa parole en est un. J'aimerais me marier d'ici deux ans.",ok:0,q:[]},
+{id:'sami',n:'Sami',a:31,g:'M',v:'Non-voyant',c:'Tunis',m:'Jamais marié',k:'Souhaite des enfants',f:'Famille associée dès le début',t:['Études','Humour','Musique'],b:"Développeur informatique, autonome, grand marcheur avec ma canne. J'écoute trois livres par mois. Je cherche une femme qui aime discuter longtemps.",ok:1,q:["Bonjour ! Quel est le dernier livre ou le dernier film qui vous a marquée ?","Bonne réponse. Et une journée ordinaire à deux, vous l'imaginez comment ?"]},
+{id:'nour',n:'Nour',a:38,g:'F',v:'Malvoyant',c:'Bizerte',m:'Veuve',k:'A deux garçons',f:'Famille présentée plus tard',t:['Famille','Foi','Cuisine'],b:"Je tiens une petite pâtisserie. Ma vue baisse lentement et j'en parle sans gêne. Je cherche un homme patient, prêt à accueillir deux garçons pleins d'énergie.",ok:1,q:["Bonjour, merci d'avoir pris le temps. Vous avez l'habitude des enfants ?","Merci de votre réponse. J'aime avancer doucement, sans perdre de vue le mariage."]},
+{id:'mehdi',n:'Mehdi',a:41,g:'M',v:'Malvoyant',c:'Nabeul',m:'Divorcé',k:"Ouvert à la discussion",f:'Famille présentée plus tard',t:['Nature','Musique','Voyages'],b:"Kinésithérapeute. Je lis en très gros caractères et je ne conduis pas, mais je connais tous les trains. Je voudrais une complice pour la suite.",ok:0,q:[]},
+{id:'claire',n:'Claire',a:35,g:'F',v:'Non-voyant',c:'Lyon',m:'Jamais mariée',k:'Ouverte à la discussion',f:'Famille présentée plus tard',t:['Voyages','Engagement','Humour'],b:"Juriste, avec mon chien guide Pablo. Je suis indépendante et têtue. J'espère un mariage d'égal à égal, avec quelqu'un qui aime les chiens.",ok:1,q:["Bonjour ! Question essentielle : que pensez-vous des chiens ?","Pablo approuve. Qu'est-ce qui est non négociable pour vous dans un couple ?"]},
+{id:'thomas',n:'Thomas',a:37,g:'M',v:'Voyant',c:'Marseille',m:'Jamais marié',k:'Souhaite des enfants',f:'Famille associée dès le début',t:['Engagement','Cuisine','Famille'],b:"Infirmier et bénévole comme guide de course à pied. Je cherche une épouse, pas quelqu'un à aider. J'aime recevoir du monde à la maison.",ok:1,q:["Bonjour, ravi de faire votre connaissance. Comment se passe votre semaine ?","Chez moi le dimanche, c'est grande tablée. Vous êtes plutôt calme ou plutôt fête ?"]}];
+const Q=["Quelle place aura chacune de nos familles ?","Comment partager les tâches à la maison ?","De quelle aide avez-vous besoin, et laquelle vous agace ?","Où aimeriez-vous vivre ?","Comment gérer l'argent du foyer ?","Comment réagissez-vous pendant un désaccord ?"];
+let S={me:null,d:{},r:{},m:{},f:{},cur:'',msg:{},big:0,con:0};
+try{S={...S,...JSON.parse(localStorage.getItem(K)||'{}')}}catch{}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{}};
+const say=t=>{$('live').textContent='';setTimeout(()=>$('live').textContent=t,60)};
+const by=id=>P.find(p=>p.id===id),matches=()=>P.filter(p=>S.r[p.id]==='like'&&p.ok);
+const vis=p=>p.v==='Voyant'?(p.g==='F'?'Voyante':'Voyant'):p.v+(p.g==='F'?'e':'');
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+// « oui » en braille
+const dot=[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2]];
+$('br').innerHTML=[[1,3,5],[1,3,6],[2,4]].map((c,i)=>dot.map(([x,y],n)=>{const X=45+i*180+x*68,Y=45+y*76;return c.includes(n+1)?`<circle cx="${X+4}" cy="${Y+6}" r="29" fill="#000" opacity=".35"/><circle cx="${X}" cy="${Y}" r="29" fill="var(--sun)"/><circle cx="${X-8}" cy="${Y-9}" r="9" fill="#fff" opacity=".65"/>`:`<circle cx="${X}" cy="${Y}" r="7" fill="#fff" opacity=".4"/>`}).join('')).join('');
+const tts='speechSynthesis'in window;let talk='';
+const hush=()=>{if(tts)speechSynthesis.cancel();const b=talk&&$('s-'+talk);if(b)b.textContent='Écouter';talk=''};
+const list=()=>{hush();const f=S.f;
+ const L=P.filter(p=>!['pass','block'].includes(S.r[p.id])&&(!f.g||p.g===f.g)&&(!f.v||p.v===f.v)&&(!+f.a||p.a<=+f.a)&&(!f.c||norm(p.c).includes(norm(f.c))));
+ $('count').textContent=L.length?L.length+(L.length>1?' profils':' profil'):'Aucun profil ne correspond. Élargissez les filtres.';
+ $('list').innerHTML=L.map(p=>{const r=S.r[p.id],co=S.me?p.t.filter(x=>(S.me.t||[]).includes(x)):[],n=E(p.n);
+ return `<article aria-labelledby="n-${p.id}"><h3 id="n-${p.id}" tabindex="-1">${n}, ${p.a} ans</h3><p class="tag">${vis(p)}, ${E(p.c)}</p><p>${E(p.b)}</p><p>${E(p.m)}. ${E(p.k)}. ${E(p.f)}.</p><p>${co.length?'<strong>En commun avec vous : '+co.join(', ')+'.</strong>':'Compte pour '+n+' : '+p.t.join(', ')+'.'}</p><div class="row">${r==='like'?(p.ok?`<button id="l-${p.id}" data-a="open" data-i="${p.id}">Écrire à ${n}</button>`:`<button class="g" id="l-${p.id}" data-a="undo" data-i="${p.id}">En attente. Annuler l'intérêt<span class="sr"> pour ${n}</span></button>`):`<button id="l-${p.id}" data-a="like" data-i="${p.id}">${n} m'intéresse</button><button class="g" data-a="pass" data-i="${p.id}">Passer<span class="sr"> ${n}</span></button>`}${tts?`<button class="g" data-a="talk" data-i="${p.id}" aria-label="Écouter le profil de ${n}" id="s-${p.id}">Écouter</button>`:''}</div><details><summary>Signaler ou bloquer<span class="sr"> ${n}</span></summary><div class="row"><button class="g" data-a="report" data-i="${p.id}">Signaler et bloquer</button><button class="g" data-a="block" data-i="${p.id}">Bloquer</button></div></details></article>`}).join('');
+ $('again').hidden=!Object.values(S.r).includes('pass')};
+const chat=()=>{const M=matches();$('empty').hidden=!!M.length;$('chat').hidden=!M.length;if(!M.length)return;
+ if(!M.some(p=>p.id===S.cur))S.cur=M[0].id;const p=by(S.cur);
+ $('who').innerHTML=M.map(x=>`<li><button id="w-${x.id}" data-a="cur" data-i="${x.id}" class="${x.id===S.cur?'':'g'}" aria-pressed="${x.id===S.cur}">${E(x.n)}</button></li>`).join('');
+ $('with').textContent='Avec '+p.n;$('log').innerHTML='';(S.m[p.id]||[]).forEach(bub);$('msg').value=S.msg[p.id]||''};
+const bub=m=>{const li=document.createElement('li'),s=document.createElement('small');li.className=m.me?'me':'';s.textContent=(m.me?'Vous':by(S.cur).n)+', '+new Date(m.t).toLocaleTimeString('fr',{hour:'2-digit',minute:'2-digit'});li.append(s,m.x);$('log').append(li)};
+const blocked=()=>{const B=P.filter(p=>S.r[p.id]==='block');$('blocked').innerHTML=B.length?'<div class="row">'+B.map(p=>`<button class="g" data-a="free" data-i="${p.id}">Débloquer ${E(p.n)}</button>`).join('')+'</div>':'<p>Personne.</p>'};
+const F={n:'p-n',a:'p-a',c:'p-c',g:'p-g',s:'p-s',v:'p-v',m:'p-m',w:'p-w',k:'p-k',f:'p-f',b:'p-b'};
+$('vals').innerHTML=V.map((x,i)=>`<label><input type="checkbox" id="v-${i}" value="${x}">${x}</label>`).join('');
+const read=()=>{const o={t:V.filter((x,i)=>$('v-'+i).checked)};for(const k in F)o[k]=$(F[k]).value.trim();return o};
+const fill=o=>{for(const k in F)if(o[k]!=null)$(F[k]).value=o[k];V.forEach((x,i)=>$('v-'+i).checked=(o.t||[]).includes(x))};
+const show=()=>{document.documentElement.style.fontSize=S.big?'135%':'';document.documentElement.dataset.c=S.con;$('big').setAttribute('aria-pressed',!!S.big);$('con').setAttribute('aria-pressed',!!S.con)};
+const views=['accueil','decouvrir','messages','profil','securite'];let first=1,cv='';
+const go=()=>{const h=location.hash.slice(1);if(h==='contenu')return;const v=views.includes(h)?h:'accueil';if(v===cv)return;cv=v;hush();
+ document.querySelectorAll('[data-v]').forEach(s=>s.hidden=s.dataset.v!==v);
+ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ ({decouvrir:list,messages:chat,securite:blocked}[v]||(()=>{}))();
+ if(!first){scrollTo(0,0);$('t-'+v).focus({preventScroll:true})}first=0};
+const A={
+like(p){S.r[p.id]='like';list();$('l-'+p.id).focus();say(p.ok?p.n+' accepte aussi. Vous pouvez lui écrire.':'Intérêt envoyé à '+p.n+'. En attente de sa réponse.')},
+undo(p){delete S.r[p.id];list();$('l-'+p.id).focus();say('Intérêt annulé.')},
+pass(p){S.r[p.id]='pass';list();$('count').focus();say('Le profil de '+p.n+' est masqué.')},
+block(p){S.r[p.id]='block';list();$('count').focus();say(p.n+' ne peut plus vous contacter. Pour revenir en arrière, ouvrez la page Sécurité.')},
+report(p){A.block(p);say('Profil bloqué. Dans la version en ligne, le signalement partira à la modération.')},
+free(p){delete S.r[p.id];blocked();$('bh').focus();say(p.n+' est de nouveau visible.')},
+open(p){S.cur=p.id;location.hash='messages'},
+cur(p){S.cur=p.id;chat();$('with').focus()},
+talk(p){const was=talk;hush();if(was===p.id)return;const u=new SpeechSynthesisUtterance(`${p.n}, ${p.a} ans, ${vis(p)}, ${p.c}. ${p.b} ${p.m}. ${p.k}. ${p.f}.`);u.lang='fr-FR';u.onend=()=>{if(talk===p.id)hush()};talk=p.id;$('s-'+p.id).textContent='Arrêter';speechSynthesis.speak(u)}};
+$('contenu').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){A[b.dataset.a](by(b.dataset.i));save()}});
+$('skip').onclick=e=>{e.preventDefault();$('contenu').focus()};
+$('big').onclick=()=>{S.big=+!S.big;show();save()};$('con').onclick=()=>{S.con=+!S.con;show();save()};
+for(const k of['g','v','a','c']){$('f-'+k).value=S.f[k]||'';$('f-'+k).addEventListener('input',e=>{S.f[k]=e.target.value;list();save();say($('count').textContent)})}
+$('again').onclick=()=>{for(const i in S.r)if(S.r[i]==='pass')delete S.r[i];list();save();$('count').focus()};
+$('qs').innerHTML=Q.map((q,i)=>`<button type="button" class="g" data-q="${i}">${q}</button>`).join('');
+$('qs').onclick=e=>{const b=e.target.closest('[data-q]');if(b){$('msg').value=S.msg[S.cur]=Q[b.dataset.q];save();$('msg').focus()}};
+$('msg').oninput=e=>{S.msg[S.cur]=e.target.value;save()};
+const add=(id,m)=>{(S.m[id]??=[]).push(m);save();if(S.cur===id)bub(m)};
+$('send').onsubmit=e=>{e.preventDefault();const x=$('msg').value.trim(),id=S.cur;if(!x){say('Écrivez un message avant de l\'envoyer.');$('msg').focus();return}
+ $('msg').value=S.msg[id]='';add(id,{me:1,x,t:Date.now()});$('msg').focus();
+ setTimeout(()=>{const n=(S.m[id]||[]).filter(m=>!m.me).length,q=by(id).q[n];if(q&&S.r[id]==='like')add(id,{x:q,t:Date.now()})},1200)};
+$('pf').addEventListener('input',()=>{S.d=read();save()});
+$('pf').onsubmit=e=>{e.preventDefault();const o=read(),er={n:o.n?'':'Indiquez votre prénom.',a:+o.a>=18&&+o.a<=99?'':'Il faut avoir entre 18 et 99 ans.',c:o.c?'':'Indiquez votre ville.'};let bad;
+ for(const k in er){$('e-'+k).textContent=er[k];$('p-'+k).setAttribute('aria-invalid',!!er[k]);if(er[k])bad??=k}
+ if(bad){$('p-'+bad).focus();return}
+ S.me=S.d=o;S.f={...S.f,g:o.s};$('f-g').value=o.s;save();location.hash='decouvrir';setTimeout(()=>say('Profil enregistré. Les profils affichés suivent votre recherche.'),400)};
+let arm=0;$('del').onclick=e=>{if(!arm){arm=1;e.target.textContent='Confirmer : effacer profil et messages';say('Appuyez encore une fois pour tout effacer.');return}
+ S={me:null,d:{},r:{},m:{},f:{},cur:'',msg:{},big:S.big,con:S.con};save();$('pf').reset();for(const k of['g','v','a','c'])$('f-'+k).value='';arm=0;e.target.textContent='Tout effacer';say('Tout est effacé.')};
+$('del').onblur=e=>{arm=0;e.target.textContent='Tout effacer'};
+fill(S.d||{});show();addEventListener('hashchange',go);go();
+}</script></body></html>
